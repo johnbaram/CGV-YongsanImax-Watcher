@@ -1,0 +1,19 @@
+name: 용산 IMAX 1회 조회
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  timetable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: IMAX 시간표 확인
+        env:
+          CGV_SITE_NO: "0013"
+          CGV_MOV_NO: "30001790"
+          CGV_FIRST_DAY: "20261221"
+        run: python3 check_yongsan_once.py
